@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Read Young Tuition Centre — Where learning feels like home</title>
+<meta name="description" content="A warm, focused tuition centre in Kuala Lumpur. Since 2015, 400+ students guided through SPM, IGCSE & GCSE. Standard 3 to international school." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#FCFAF6; --navy:#16233A; --navy-soft:#4A5468;
+    /* brand green primary (names kept as --coral* for minimal churn) */
+    --coral:#1F7A3D; --coral2:#2E8C45; --amber:#57B15E; --sky:#9BD7E6;
+    --gold:#F2A83D; /* warm secondary accent (stars, small highlights) */
+    --grad:linear-gradient(95deg,#1F7A3D 0%,#2E8C45 55%,#57B15E 100%);
+    --maxw:1180px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--ivory); color:var(--navy);
+    line-height:1.6; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.font-display{font-family:'Sora',sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:'Sora';font-weight:600;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--coral)}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  section{position:relative}
+
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;transition:background .4s var(--ease),box-shadow .4s var(--ease),padding .4s var(--ease)}
+  .nav.scrolled{background:rgba(252,250,246,.86);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(22,35,58,.08);padding:12px 28px}
+  .nav .logo{font-family:'Sora';font-weight:700;font-size:20px;letter-spacing:-.02em}
+  .nav .logo span{color:var(--coral)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;font-family:'Sora';font-weight:600;font-size:14px;
+    background:var(--grad);color:#fff;padding:10px 18px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,107,74,.35)}
+  .nav-cta svg{width:17px;height:17px;fill:#fff}
+
+  /* HERO */
+  .hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;position:relative}
+  .hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(120% 100% at 74% 16%, #E7F3E0 0%, var(--ivory) 56%)}
+  .hero-leaves{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .hero-leaves svg{position:absolute;will-change:transform}
+  #leafFall{position:fixed;inset:0;pointer-events:none;z-index:150;overflow:hidden}
+  .hero-inner{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:24px}
+  .hero-copy{min-width:0}
+  .hero-art{display:flex;justify-content:center;align-items:center}
+  .hero-art svg{width:min(440px,44vw);height:auto;overflow:visible}
+  .branch{fill:none;stroke:#3A5A28;stroke-linecap:round}
+  .leaf{transform-box:fill-box;transform-origin:center}
+  .hero h1{font-size:clamp(2.6rem,7.2vw,5.4rem);font-weight:700;max-width:14ch}
+  .hero .line{overflow:hidden;display:block}
+  .hero .word{display:inline-block}
+  .hero .sub{margin-top:26px;font-size:clamp(1.05rem,2.1vw,1.32rem);max-width:34ch;color:var(--navy-soft)}
+  .hero-actions{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn-primary{display:inline-flex;align-items:center;gap:10px;font-family:'Sora';font-weight:600;font-size:1.02rem;
+    background:var(--grad);color:#fff;padding:16px 28px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(255,107,74,.38)}
+  .btn-primary svg{width:20px;height:20px;fill:#fff}
+  .btn-ghost{font-family:'Sora';font-weight:600;font-size:1rem;color:var(--navy);display:inline-flex;align-items:center;gap:8px;opacity:.8}
+  .btn-ghost:hover{opacity:1}
+  .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy-soft);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scroll-hint .dot{width:5px;height:5px;border-radius:50%;background:var(--coral)}
+
+  /* TRUST BAR */
+  .trust{padding:54px 0;border-top:1px solid rgba(22,35,58,.08);border-bottom:1px solid rgba(22,35,58,.08)}
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+  .stat .num{font-family:'Sora';font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1}
+  .stat .lbl{margin-top:10px;font-size:.95rem;color:var(--navy-soft)}
+  .trust-line{height:3px;width:0;background:var(--grad);border-radius:3px;margin:34px auto 0;max-width:200px}
+
+  /* section heading */
+  .sec-head{max-width:30ch}
+  .sec-head h2{font-size:clamp(2rem,5vw,3.2rem)}
+  .sec-head .sub{margin-top:16px;font-size:1.08rem;color:var(--navy-soft);max-width:46ch}
+  .reveal{will-change:transform,opacity}
+
+  /* ENVIRONMENT (staggered fly-up) */
+  .environment{background:var(--navy);color:#fff;overflow:hidden;padding:110px 0}
+  .env-head{text-align:center;max-width:640px;margin:0 auto;padding:0 20px}
+  .env-head .eyebrow{color:var(--amber)}
+  .env-head h2{font-size:clamp(2rem,5vw,3.2rem);margin-top:12px;color:#fff}
+  .env-head .sub{margin-top:12px;color:rgba(255,255,255,.62)}
+  .env-row{display:flex;gap:24px;justify-content:center;align-items:stretch;margin-top:50px;perspective:1200px;flex-wrap:wrap}
+  .env-card{position:relative;flex:1 1 0;min-width:260px;max-width:360px;height:340px;will-change:transform}
+  .env-card-in{position:absolute;inset:0;border-radius:20px;overflow:hidden;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);will-change:transform}
+  .env-card img{width:100%;height:100%;object-fit:cover}
+  .env-card .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-family:'Sora';font-weight:600;font-size:1.05rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  .env-card-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35))}
+
+  /* PROGRAMS (pinned stacked cards, asymmetric) */
+  .programs{background:var(--ivory)}
+  .prog-pin{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:var(--maxw);margin:0 auto;padding:90px 28px}
+  .programs.deck-on .prog-pin{height:100svh;padding:0 28px}
+  .prog-ghost{position:absolute;left:38%;top:50%;transform:translate(-50%,-50%);font-family:'Sora';font-weight:700;font-size:clamp(180px,26vw,300px);color:rgba(31,122,61,.06);z-index:0;line-height:1;pointer-events:none;user-select:none}
+  .prog-leaf{position:absolute;border-radius:0 60% 0 60%;opacity:.4;z-index:0}
+  .prog-left{position:relative;z-index:2}
+  .prog-left h2{font-size:clamp(1.9rem,4.4vw,3rem);max-width:16ch;margin:12px 0 16px;line-height:1.1}
+  .prog-left .ln{overflow:hidden;display:block}
+  .prog-left .pe-line{display:inline-block}
+  .prog-intro{font-size:1.02rem;color:var(--navy-soft);max-width:40ch}
+  .prog-list{list-style:none;margin-top:24px}
+  .prog-list li{font-family:'Sora';font-weight:600;font-size:1.05rem;padding:12px 0;color:#9aa2ad;border-top:1px solid rgba(22,35,58,.1);display:flex;gap:12px;align-items:center;transition:color .4s var(--ease)}
+  .prog-list li:last-child{border-bottom:1px solid rgba(22,35,58,.1)}
+  .prog-list li.on{color:var(--navy)}
+  .prog-list .ldot{width:8px;height:8px;border-radius:50%;background:#cfd4da;transition:background .4s var(--ease)}
+  .prog-list li.on .ldot{background:var(--coral)}
+  .prog-progress{margin-top:22px;font-family:'Sora';font-weight:600;font-size:14px;color:var(--navy-soft);letter-spacing:1px}
+  .prog-progress b{color:var(--coral)}
+  .stack{position:relative;z-index:2;width:100%}
+  .programs.deck-on .stack{height:clamp(360px,52svh,440px)}
+  .prog-card{position:relative;width:100%;max-width:400px;margin:0 auto 16px;background:#fff;
+    border:1px solid rgba(22,35,58,.1);border-radius:24px;padding:34px 32px;
+    box-shadow:0 30px 60px -28px rgba(22,35,58,.4);will-change:transform,opacity;transform-origin:center center}
+  .programs.deck-on .prog-card{position:absolute;inset:0;margin:auto;width:min(400px,92%);height:max-content}
+  .prog-card .pnum{font-family:'Sora';font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--coral)}
+  .prog-card h3{font-size:1.7rem;margin-top:14px;line-height:1.12}
+  .prog-card .meta{margin-top:10px;font-size:.95rem;color:var(--navy-soft)}
+  .prog-card ul{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:10px}
+  .prog-card li{font-size:.96rem;display:flex;gap:10px;align-items:flex-start}
+  .prog-card li svg{width:18px;height:18px;flex-shrink:0;margin-top:3px;stroke:var(--coral)}
+  .prog-card .card-cta{margin-top:24px;display:inline-flex;align-items:center;gap:8px;font-family:'Sora';font-weight:600;font-size:.95rem;color:var(--coral)}
+  .prog-card .card-cta svg{width:16px;height:16px;fill:currentColor}
+
+  /* RESULTS */
+  .results{padding:120px 0 110px;text-align:center}
+  .results h2{font-size:clamp(2rem,5vw,3.3rem);max-width:20ch;margin:14px auto 0}
+  .results .sub{margin-top:16px;color:var(--navy-soft);max-width:46ch;margin-left:auto;margin-right:auto}
+  .marquee{margin:54px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee-track{display:flex;gap:54px;width:max-content;will-change:transform}
+  .marquee-track span{font-family:'Sora';font-weight:700;font-size:clamp(1.6rem,4vw,2.6rem);color:transparent;-webkit-text-stroke:1.4px var(--navy);opacity:.32;white-space:nowrap}
+  .marquee-track span.fill{color:var(--coral);-webkit-text-stroke:0;opacity:1}
+  .unis{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:44px auto 0;max-width:1000px}
+  .uni-card{position:relative;height:420px;border-radius:22px;overflow:hidden}
+  .uni-img{position:absolute;inset:0;will-change:transform}
+  .uni-img img{width:100%;height:118%;object-fit:cover}
+  .uni-cover{position:absolute;inset:0;background:var(--coral);z-index:2;transform:translateX(101%)}
+  .anim-on .uni-cover{transform:translateX(0)}
+  .uni-card .tag{position:absolute;left:20px;bottom:20px;z-index:3;background:rgba(252,250,246,.95);padding:10px 18px;border-radius:999px;font-family:'Sora';font-weight:600;font-size:15px;color:var(--navy);will-change:transform}
+
+  /* FEES (coverflow carousel; grid fallback for no-JS / reduced motion) */
+  .fees{padding:30px 0 120px}
+  .fees-inner{display:grid;grid-template-columns:0.82fr 1.18fr;gap:40px;align-items:center;margin-top:30px}
+  .fees-left h2{font-size:clamp(2rem,4.6vw,3rem);line-height:1.1;margin:12px 0 14px;max-width:13ch}
+  .fees-left .sub{color:var(--navy-soft);font-size:1.05rem;max-width:32ch}
+  .fees-left .btn-primary{margin-top:28px;display:inline-flex}
+  .fees-right .pc-stage{margin-top:0}
+  .pc-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:46px}
+  .pcd{background:#fff;border:1px solid rgba(22,35,58,.1);border-radius:22px;padding:30px;will-change:transform,opacity}
+  .pcd .tier{font-family:'Sora';font-weight:600;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--coral)}
+  .pcd .price{font-family:'Sora';font-weight:700;font-size:2.1rem;margin-top:16px;line-height:1}
+  .pcd .price small{font-size:.95rem;font-weight:500;color:var(--navy-soft)}
+  .pcd .desc{margin-top:10px;font-size:.95rem;color:var(--navy-soft)}
+  .pcd .pc-cta{margin-top:18px;display:inline-flex;align-items:center;gap:7px;font-family:'Sora';font-weight:600;font-size:.92rem;color:var(--coral)}
+  /* active coverflow mode (added by JS) */
+  .pc-stage.pc-active{display:block;position:relative;height:340px;perspective:1400px;margin-top:46px;cursor:grab;touch-action:pan-y}
+  .pc-stage.pc-active:active{cursor:grabbing}
+  .pc-active .pcd{position:absolute;inset:0;margin:auto;width:min(300px,82vw);height:286px;backface-visibility:hidden;box-shadow:0 30px 56px -28px rgba(22,35,58,.45)}
+  .pc-ctrl{display:none;gap:14px;justify-content:center;align-items:center;margin-top:26px}
+  .pc-stage.pc-active ~ .pc-ctrl{display:flex}
+  .pc-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(22,35,58,.2);background:#fff;cursor:pointer;font-size:20px;color:var(--navy);display:flex;align-items:center;justify-content:center;transition:.25s}
+  .pc-btn:hover{background:var(--coral);color:#fff;border-color:var(--coral)}
+  .pc-dots{display:flex;gap:7px}
+  .pc-dot{width:8px;height:8px;border-radius:50%;background:#cfd4da;transition:.3s}
+  .pc-dot.on{background:var(--coral);width:22px;border-radius:5px}
+  .fee-note{margin-top:26px;font-size:.92rem;color:var(--navy-soft);text-align:center}
+  .fees-left .btn-primary{margin-top:28px;display:inline-flex;width:max-content}
+
+  /* TESTIMONIALS */
+  .testi{padding:30px 0 120px;overflow:hidden}
+  .testi .demo-flag{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--navy-soft);background:rgba(22,35,58,.06);padding:5px 12px;border-radius:999px}
+  .testi-track{display:flex;gap:22px;width:max-content;margin-top:42px;will-change:transform}
+  .testi-card{width:min(380px,84vw);background:#fff;border:1px solid rgba(22,35,58,.1);border-radius:20px;padding:30px;flex-shrink:0}
+  .testi-card .quote{font-size:1.05rem;line-height:1.55}
+  .testi-card .who{margin-top:20px;display:flex;align-items:center;gap:12px}
+  .testi-card .av{width:42px;height:42px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora';font-weight:600}
+  .testi-card .who b{font-family:'Sora';font-weight:600;display:block;font-size:.95rem}
+  .testi-card .who span{font-size:.85rem;color:var(--navy-soft)}
+  .stars{color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:14px}
+
+  /* FINAL CTA (opening book) */
+  .final{padding:clamp(70px,11vw,130px) 0;background:radial-gradient(120% 120% at 22% 35%, #E7F3E0 0%, var(--ivory) 60%);overflow:hidden}
+  .final-inner{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .final-art{display:flex;justify-content:center}
+  .final-art svg{width:min(420px,100%);height:auto;overflow:visible}
+  .final-copy .eyebrow{display:block;margin-bottom:10px}
+  .final h2{font-size:clamp(2.2rem,5vw,3.4rem);max-width:14ch;color:var(--navy);line-height:1.12}
+  .final .char{display:inline-block;will-change:transform,opacity}
+  .final p{margin-top:16px;font-size:1.1rem;color:var(--navy-soft)}
+  .final .btn-primary{margin-top:28px}
+  .bk-stem{stroke-linecap:round}
+  .bk-leaf{transform-box:fill-box;transform-origin:center}
+  .btn-white{display:inline-flex;align-items:center;gap:10px;font-family:'Sora';font-weight:600;font-size:1.05rem;
+    background:#fff;color:var(--coral);padding:16px 30px;border-radius:999px;margin-top:34px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .btn-white:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.22)}
+  .btn-white svg{width:20px;height:20px;fill:var(--coral)}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:rgba(255,255,255,.78);padding:70px 0 40px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  footer h4{font-family:'Sora';color:#fff;font-size:1rem;margin-bottom:16px;letter-spacing:.5px}
+  footer .logo{font-family:'Sora';font-weight:700;font-size:1.5rem;color:#fff}
+  footer .logo span{color:var(--coral)}
+  footer a{display:block;padding:5px 0;transition:color .25s,transform .25s}
+  footer a:hover{color:var(--amber);transform:translateX(3px)}
+  footer address{font-style:normal;line-height:1.7;font-size:.95rem}
+  .foot-bottom{margin-top:46px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem;color:rgba(255,255,255,.5);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* FLOATING WHATSAPP */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:300;width:60px;height:60px;border-radius:50%;background:#25D366;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.45);will-change:transform}
+  .fab svg{width:32px;height:32px;fill:#fff}
+  .fab .pulse{position:absolute;inset:0;border-radius:50%;background:#25D366;opacity:.5;z-index:-1}
+
+  @media(max-width:780px){
+    .wrap{padding:0 20px}
+    .nav{padding:14px 20px}
+    .nav .nav-cta span{display:none}
+    .nav-cta{padding:10px}
+    .trust-grid{grid-template-columns:1fr;gap:34px}
+    .foot-grid{grid-template-columns:1fr;gap:30px}
+    .env-row{flex-direction:column;align-items:center}
+    .env-card{flex:none;width:100%;max-width:420px;height:260px}
+    .unis{grid-template-columns:1fr}
+    .uni-card{height:280px}
+    .hero{min-height:auto;padding:96px 0 48px}
+    .hero h1{max-width:100%}
+    .hero-inner{grid-template-columns:1fr;gap:6px}
+    .hero-art{order:-1}
+    .hero-art svg{width:210px}
+    .prog-pin{grid-template-columns:1fr;gap:14px;align-content:center}
+    .prog-ghost{display:none}
+    .prog-left{text-align:center}
+    .prog-intro,.prog-list{display:none}
+    .prog-left h2{margin-left:auto;margin-right:auto}
+    .fees-inner{grid-template-columns:1fr;gap:20px;text-align:center}
+    .fees-left h2,.fees-left .sub{margin-left:auto;margin-right:auto}
+    .fees-left .btn-primary{margin-left:auto;margin-right:auto}
+    .final-inner{grid-template-columns:1fr;gap:14px;text-align:center}
+    .final-art{order:-1}
+    .final-art svg{width:240px}
+    .final h2,.final p,.final-copy .eyebrow{margin-left:auto;margin-right:auto}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .blob{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="logo">Read<span>Young</span></a>
+  <a class="nav-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.225zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+    <span>WhatsApp Us</span>
+  </a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-leaves" id="heroLeaves"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+    <h1>
+      <span class="line"><span class="word">Where</span> <span class="word">Learning</span></span>
+      <span class="line"><span class="word">Feels</span> <span class="word">Like</span> <span class="word grad-text">Home.</span></span>
+    </h1>
+    <p class="sub" data-rise>A warm, focused space where every child grows at their own pace — from Standard 3 to IGCSE.</p>
+    <div class="hero-actions" data-rise>
+      <a class="btn-primary" href="https://wa.me/60122277038" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.225zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+        Chat With Us on WhatsApp
+      </a>
+      <a class="btn-ghost" href="#programs">See Our Programmes →</a>
+    </div>
+    </div>
+    <div class="hero-art">
+      <svg id="treeSvg" viewBox="0 0 340 340" aria-label="An illustration of a tree growing, with a child reading beneath it">
+        <ellipse cx="172" cy="312" rx="96" ry="11" fill="#2E8540" opacity="0.13"/>
+        <g id="treeG">
+          <g id="branches">
+            <path class="branch" style="stroke-width:13" d="M172,314 C170,275 174,240 172,206"/>
+            <path class="branch" style="stroke-width:8"  d="M172,214 C160,188 132,176 112,150"/>
+            <path class="branch" style="stroke-width:8"  d="M172,210 C184,184 212,172 232,150"/>
+            <path class="branch" style="stroke-width:6"  d="M172,206 C171,176 170,150 170,120"/>
+            <path class="branch" style="stroke-width:4.5" d="M132,172 C120,158 108,150 96,132"/>
+            <path class="branch" style="stroke-width:4.5" d="M212,172 C226,158 236,150 248,134"/>
+            <path class="branch" style="stroke-width:4"  d="M170,150 C158,134 144,128 132,114"/>
+            <path class="branch" style="stroke-width:4"  d="M170,148 C182,132 198,126 210,112"/>
+          </g>
+          <g id="canopy"></g>
+          <g id="reader">
+            <path d="M186,308 c0,-10 -2,-20 -6,-26 c-3,-5 -2,-12 3,-14 c6,-2 10,3 10,9 c3,-1 7,1 7,6 c4,3 3,9 -1,11 l-2,14 l4,18 z" fill="#243A1E"/>
+            <circle cx="186" cy="266" r="7" fill="#243A1E"/>
+            <path d="M193,284 l13,-5 l2,8 l-13,5 z" fill="#5BB85F"/>
+          </g>
+          <path d="M150,312 q4,-12 8,0 M158,312 q4,-14 8,0 M166,313 q3,-10 7,0" fill="none" stroke="#2E8540" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="dot"></span>Scroll</div>
+</header>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="stat"><div class="num" data-count="2015" data-suffix="">2015</div><div class="lbl">Guiding Students Since</div></div>
+      <div class="stat"><div class="num" data-count="400" data-suffix="+">400+</div><div class="lbl">Students Guided</div></div>
+      <div class="stat"><div class="num" data-count="10" data-suffix="+">10+</div><div class="lbl">Scoring 7A Every Year</div></div>
+    </div>
+    <div class="trust-line" id="trustLine"></div>
+  </div>
+</section>
+
+<!-- ENVIRONMENT -->
+<section class="environment">
+  <div class="wrap">
+    <div class="env-head">
+      <span class="eyebrow" data-rise>The space</span>
+      <h2 data-rise>A Quiet Place to Think <span class="grad-text">Big.</span></h2>
+      <p class="sub" data-rise>No noise. No pressure. Just focus.</p>
+    </div>
+    <div class="env-row" id="envRow">
+      <div class="env-card"><div class="env-card-in"><img src="images/lounge.jpg" alt="Study lounge"></div><div class="cap">Our Study Lounge</div></div>
+      <div class="env-card"><div class="env-card-in"><img src="images/classroom.jpg" alt="Classroom"></div><div class="cap">Small, Focused Classes</div></div>
+      <div class="env-card"><div class="env-card-in"><img src="images/library.jpg" alt="Reading corner"></div><div class="cap">A Calm Reading Corner</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="prog-pin">
+    <span class="prog-ghost" id="progGhost">01</span>
+    <span class="prog-leaf" style="width:16px;height:16px;background:#46A653;left:5%;bottom:16%"></span>
+    <span class="prog-leaf" style="width:11px;height:11px;background:#57B15E;left:40%;top:14%"></span>
+    <div class="prog-left">
+      <span class="eyebrow pe-rev">Programmes</span>
+      <h2><span class="ln"><span class="pe-line">From Standard 3</span></span><span class="ln"><span class="pe-line">to A-Grade Futures.</span></span></h2>
+      <p class="prog-intro pe-rev">Three paths, one calm approach — pick a level and we guide them from foundations to final exams.</p>
+      <ul class="prog-list">
+        <li class="on pe-rev" data-i="0"><span class="ldot"></span>Primary · Standard 3–6</li>
+        <li class="pe-rev" data-i="1"><span class="ldot"></span>Secondary / SPM · Form 1–5</li>
+        <li class="pe-rev" data-i="2"><span class="ldot"></span>International · IGCSE &amp; GCSE</li>
+      </ul>
+      <div class="prog-progress pe-rev"><b id="progNow">1</b> / 3</div>
+    </div>
+    <div class="stack" id="stack">
+      <article class="prog-card">
+        <div class="pnum">01 — Primary</div>
+        <h3>Strong Foundations, Gently Built.</h3>
+        <div class="meta">Standard 3–6 · From RM220/mo</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Core Subjects, Confident Basics</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Patient, Encouraging Tutors</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Minimum 2 Subjects</li>
+        </ul>
+        <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="prog-card">
+        <div class="pnum">02 — Secondary / SPM</div>
+        <h3>SPM-Ready, Exam-Confident.</h3>
+        <div class="meta">Form 1–5 · From RM260/mo</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Targeted SPM Preparation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>1-on-1 From RM70/hour</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Form 4–5 From RM280/mo</li>
+        </ul>
+        <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+      <article class="prog-card">
+        <div class="pnum">03 — International</div>
+        <h3>IGCSE &amp; GCSE, World-Class.</h3>
+        <div class="meta">Year 7–11 · RM280 per Subject</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No Limit on Subjects — 1 Is Fine</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>SPM, IGCSE &amp; GCSE Syllabus</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>1-on-1 From RM90/hour</li>
+        </ul>
+        <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results">
+  <div class="wrap">
+    <span class="eyebrow" data-rise>Where they go</span>
+    <h2 data-rise>From Our Classroom to Their Campus.</h2>
+    <p class="sub" data-rise>Our students go on to study what they once only dreamed of.</p>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track" id="marquee">
+      <span>Doctor</span><span class="fill">Lawyer</span><span>Pharmacist</span><span class="fill">Architect</span><span>Engineer</span>
+      <span>Doctor</span><span class="fill">Lawyer</span><span>Pharmacist</span><span class="fill">Architect</span><span>Engineer</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="unis">
+      <div class="uni-card"><div class="uni-img"><img src="images/segi.jpg" alt="Students at SEGi University"></div><div class="uni-cover"></div><div class="tag">SEGi University</div></div>
+      <div class="uni-card"><div class="uni-img"><img src="images/linton.jpg" alt="Students at Linton University College"></div><div class="uni-cover"></div><div class="tag">Linton University College</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEES -->
+<section class="fees">
+  <div class="wrap">
+    <div class="fees-inner">
+      <div class="fees-left">
+        <span class="eyebrow fz-rev">Pricing</span>
+        <h2 class="fz-rev">Clear Fees. No Surprises.</h2>
+        <p class="sub fz-rev">From RM220/month · 1-on-1 from RM70/hour.</p>
+        <a class="btn-primary fz-rev" href="https://wa.me/60122277038" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.225zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+          Get a Quote on WhatsApp</a>
+      </div>
+      <div class="fees-right">
+    <div class="pc-stage" id="pcStage">
+      <article class="pcd"><div class="tier">Primary School</div><div class="price">RM220–400<small> /mo</small></div><p class="desc">Standard 3–6 · Minimum 2 Subjects.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
+      <article class="pcd"><div class="tier">Secondary · Form 1–3</div><div class="price">RM260–550<small> /mo</small></div><p class="desc">Minimum 2 Subjects.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
+      <article class="pcd"><div class="tier">Secondary · Form 4–5</div><div class="price">RM280–590<small> /mo</small></div><p class="desc">SPM Preparation · Minimum 2 Subjects.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
+      <article class="pcd"><div class="tier">IGCSE &amp; GCSE</div><div class="price">RM280<small> /subject</small></div><p class="desc">No Subject Limit — Even 1 Subject Is Fine.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
+      <article class="pcd"><div class="tier">1-on-1 · Kebangsaan</div><div class="price">RM70<small> /hour</small></div><p class="desc">Fully Personalised Secondary Tuition.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
+      <article class="pcd"><div class="tier">1-on-1 · IGCSE / GCSE</div><div class="price">RM90<small> /hour</small></div><p class="desc">Focused International Syllabus Support.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
+    </div>
+    <div class="pc-ctrl">
+      <button class="pc-btn" id="pcPrev" aria-label="Previous tier">‹</button>
+      <div class="pc-dots" id="pcDots"></div>
+      <button class="pc-btn" id="pcNext" aria-label="Next tier">›</button>
+    </div>
+      </div>
+    </div>
+    <p class="fee-note">Fees are guidelines and vary by level &amp; number of subjects. Message us for an exact quote.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow" data-rise>Kind words</span>
+    <h2 class="sec-head" style="margin:10px auto 0;font-size:clamp(2rem,5vw,3rem)" data-rise>Parents Talk. We Listen.</h2>
+    <span class="demo-flag">Demo testimonials — to be replaced with real ones</span>
+  </div>
+  <div class="testi-track" id="testiTrack">
+    <div class="testi-card"><div class="stars">★★★★★</div><p class="quote">"My daughter went from dreading maths to asking for extra practice. The tutors are so patient."</p><div class="who"><div class="av">SL</div><div><b>Mrs. Lim</b><span>Parent, Standard 5</span></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p class="quote">"Scored 8A in SPM after two years here. The exam prep was on another level."</p><div class="who"><div class="av">AH</div><div><b>Aiman H.</b><span>SPM graduate</span></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p class="quote">"The IGCSE support was exactly what we needed coming from international school. Highly recommend."</p><div class="who"><div class="av">PR</div><div><b>Mr. Rahman</b><span>Parent, Year 10</span></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p class="quote">"Small classes meant my son was never left behind. He actually looks forward to going."</p><div class="who"><div class="av">JT</div><div><b>Mrs. Tan</b><span>Parent, Form 2</span></div></div></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap final-inner">
+    <div class="final-art">
+      <svg id="bookSvg" viewBox="0 0 360 220" aria-label="An opening book with a sprout growing from it">
+        <ellipse cx="180" cy="196" rx="120" ry="12" fill="#2E8540" opacity="0.12"/>
+        <g id="bookL">
+          <path d="M182,150 L60,120 L66,70 L182,86 Z" fill="#1F7A3D"/>
+          <path d="M180,150 L72,124 L78,80 L180,92 Z" fill="#FBF7EE"/>
+          <path d="M96,98 L168,104 M92,112 L164,118 M90,126 L160,131" stroke="#d8d2c4" stroke-width="2.5" fill="none"/>
+        </g>
+        <g id="bookR">
+          <path d="M178,150 L300,120 L294,70 L178,86 Z" fill="#1F7A3D"/>
+          <path d="M180,150 L288,124 L282,80 L180,92 Z" fill="#FBF7EE"/>
+          <path d="M192,104 L264,98 M196,118 L268,112 M200,131 L270,126" stroke="#d8d2c4" stroke-width="2.5" fill="none"/>
+        </g>
+        <path d="M180,150 L180,86" stroke="#16432a" stroke-width="3" fill="none"/>
+        <g id="bookSprout">
+          <path id="bkstem1" class="bk-stem" d="M180,120 C179,100 181,86 180,64" stroke="#3A5A28" stroke-width="4" fill="none"/>
+          <path id="bkstem2" class="bk-stem" d="M180,92 C176,84 170,80 162,74" stroke="#3A5A28" stroke-width="2.5" fill="none"/>
+          <path id="bkstem3" class="bk-stem" d="M180,90 C184,82 190,79 198,73" stroke="#3A5A28" stroke-width="2.5" fill="none"/>
+          <path class="bk-leaf" d="M162,74 C156,70 150,72 150,80 C158,82 162,80 162,74Z" fill="#46A653"/>
+          <path class="bk-leaf" d="M198,73 C204,68 210,70 210,78 C202,81 198,79 198,73Z" fill="#57B15E"/>
+          <path class="bk-leaf" d="M180,64 C176,56 178,48 184,46 C188,54 186,60 180,64Z" fill="#2E8540"/>
+        </g>
+      </svg>
+    </div>
+    <div class="final-copy">
+      <span class="eyebrow" data-rise>Get started</span>
+      <h2 id="finalHead">Let's Talk About Your Child's Next Step.</h2>
+      <p data-rise>We usually reply within minutes on WhatsApp.</p>
+      <a class="btn-primary" id="finalBtn" href="https://wa.me/60122277038" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.225zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+        Message Us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo">Read<span>Young</span></div>
+        <p style="margin-top:14px;max-width:34ch;font-size:.95rem">A warm, focused tuition centre in Kuala Lumpur. Guiding students since 2015.</p>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <address>A-1-9, Jalan Riang Ria 8,<br>Tulin 28, Taman Gembira WP,<br>58200 Kuala Lumpur,<br>Wilayah Persekutuan KL</address>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="https://wa.me/60122277038" target="_blank" rel="noopener">WhatsApp · +60 12-227 7038</a>
+        <a href="https://www.instagram.com/readyoungwithyou/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/readyoungcenter/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Read Young Tuition Centre. All rights reserved.</span>
+      <span>SPM · IGCSE · GCSE</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="fab" id="fab" href="https://wa.me/60122277038" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="pulse"></span>
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.225zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+</a>
+
+<div id="leafFall" aria-hidden="true"></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+let lenis = null;
+
+/* ---------- Split final headline into chars ---------- */
+(function splitChars(){
+  const el = document.getElementById('finalHead');
+  const words = el.textContent.split(' '); el.textContent = '';
+  words.forEach((word, wi) => {
+    const w = document.createElement('span');
+    w.style.display = 'inline-block'; w.style.whiteSpace = 'nowrap';
+    [...word].forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'char'; s.textContent = ch;
+      w.appendChild(s);
+    });
+    el.appendChild(w);
+    if (wi < words.length - 1) el.appendChild(document.createTextNode(' '));
+  });
+})();
+
+/* ---------- Smooth anchor links ---------- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id.length > 1) { e.preventDefault();
+      const t = document.querySelector(id);
+      if (t) { lenis ? lenis.scrollTo(t, { offset: -10 }) : t.scrollIntoView({behavior:'smooth'}); }
+    }
+  });
+});
+
+/* duplicate testimonial track once for seamless loop (outside matchMedia so resize never re-doubles) */
+const testiTrack = document.getElementById('testiTrack');
+testiTrack.innerHTML += testiTrack.innerHTML;
+
+/* build the organic leaf canopy once (visible by default = no-JS fallback) */
+(function buildCanopy(){
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const canopy = document.getElementById('canopy');
+  if (!canopy) return;
+  const greens = ['#1F6B34','#256E2E','#2E8540','#369A47','#46A653','#5BB85F','#7CC47F'];
+  const lobes = [[118,150,52],[172,112,74],[228,150,55],[146,96,48],[202,96,50],[172,150,60],[100,140,34],[244,140,34]];
+  const inCanopy = (x,y) => lobes.some(([lx,ly,r]) => { const dx=x-lx, dy=(y-ly)*1.18; return dx*dx+dy*dy < r*r*0.92; });
+  const leafPath = 'M0,-8 C5,-5 5,5 0,8 C-5,5 -5,-5 0,-8Z';
+  let made=0, tries=0;
+  while (made<150 && tries<6000){
+    tries++;
+    const x=70+Math.random()*200, y=60+Math.random()*120;
+    if (!inCanopy(x,y)) continue;
+    const g=document.createElementNS(SVGNS,'g');
+    g.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(Math.random()*360)|0}) scale(${(0.7+Math.random()*0.8).toFixed(2)})`);
+    const p=document.createElementNS(SVGNS,'path');
+    p.setAttribute('d',leafPath);
+    let c=greens[(Math.random()*greens.length)|0];
+    if (y<95 && Math.random()<0.5) c=greens[5+((Math.random()*2)|0)];
+    if (y>150 && Math.random()<0.5) c=greens[(Math.random()*2)|0];
+    p.setAttribute('fill',c); p.setAttribute('class','leaf');
+    g.appendChild(p); canopy.appendChild(g); made++;
+  }
+})();
+
+if (!window.gsap || !window.ScrollTrigger) {
+  /* animation library failed to load — all content is visible by default, so just stop here */
+} else {
+gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Smooth scroll (Lenis) ---------- */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce) document.documentElement.classList.add('anim-on');
+if (!reduce && window.Lenis) {
+  lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+
+/* ---------- Nav background on scroll ---------- */
+const nav = document.getElementById('nav');
+ScrollTrigger.create({ start: 'top -60', onUpdate: s => nav.classList.toggle('scrolled', s.scroll() > 60) });
+
+/* one-time leaf-fall the first time you scroll past the hero */
+ScrollTrigger.create({ trigger: '.trust', start: 'top 78%', once: true, onEnter: dropLeaves });
+
+/* ---------- leaf helpers: drifting hero leaves + one-time leaf-fall ---------- */
+const LEAF_GREENS = ['#1F6B34','#2E8540','#369A47','#46A653','#5BB85F','#7CC47F'];
+const LEAF_D = 'M0,-8 C5,-5 5,5 0,8 C-5,5 -5,-5 0,-8Z';
+function makeLeaf(size, color){
+  const NS='http://www.w3.org/2000/svg';
+  const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox','-10 -10 20 20'); s.setAttribute('width',size); s.setAttribute('height',size);
+  const p=document.createElementNS(NS,'path'); p.setAttribute('d',LEAF_D); p.setAttribute('fill',color);
+  const v=document.createElementNS(NS,'path'); v.setAttribute('d','M0,-7 L0,7'); v.setAttribute('stroke','rgba(0,0,0,.12)'); v.setAttribute('stroke-width','0.8'); v.setAttribute('fill','none');
+  s.appendChild(p); s.appendChild(v); return s;
+}
+(function heroLeaves(){
+  const host=document.getElementById('heroLeaves'); if(!host) return;
+  for(let i=0;i<14;i++){
+    const size=11+Math.random()*16;
+    let c=LEAF_GREENS[(Math.random()*LEAF_GREENS.length)|0];
+    if(Math.random()<0.12) c='#F2A83D';
+    const el=makeLeaf(size,c);
+    el.style.left=(Math.random()*96)+'%';
+    el.style.top=(Math.random()*92)+'%';
+    el.style.opacity=0.3+Math.random()*0.4;
+    host.appendChild(el);
+  }
+})();
+let leafFallDone=false;
+function dropLeaves(){
+  if(leafFallDone || !window.gsap) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  leafFallDone=true;
+  const host=document.getElementById('leafFall'); if(!host) return;
+  const H=window.innerHeight, W=window.innerWidth, count=W<768?22:42;
+  for(let i=0;i<count;i++){
+    const size=12+Math.random()*18;
+    let c=LEAF_GREENS[(Math.random()*LEAF_GREENS.length)|0];
+    if(Math.random()<0.14) c='#F2A83D';
+    const el=makeLeaf(size,c); el.style.position='absolute'; host.appendChild(el);
+    const d=2.2+Math.random()*1.8, delay=Math.random()*1.1;
+    gsap.set(el,{x:Math.random()*W, y:-40, opacity:1, rotation:Math.random()*360});
+    gsap.to(el,{y:H+50, duration:d, delay:delay, ease:'none', onComplete:()=>el.remove()});
+    gsap.to(el,{rotation:'+=' + (200+Math.random()*460), duration:d, delay:delay, ease:'none'});
+    gsap.to(el,{x:'+=' + (Math.random()*90-45), duration:d/2, delay:delay, yoyo:true, repeat:1, ease:'sine.inOut'});
+    gsap.to(el,{opacity:0, duration:0.6, delay:delay+d-0.6, ease:'power1.in'});
+  }
+}
+
+/* ===== pricing coverflow carousel (built once; grid fallback if reduced motion) ===== */
+if (!reduce) (function pricingCarousel(){
+  const stage = document.getElementById('pcStage'); if (!stage) return;
+  const cards = gsap.utils.toArray('.pcd'); const N = cards.length; if (!N) return;
+  let cur = 0, started = false;
+  stage.classList.add('pc-active');
+  const dotsBox = document.getElementById('pcDots');
+  cards.forEach((_, i) => { const d = document.createElement('span'); d.className = 'pc-dot' + (i===0?' on':''); d.addEventListener('click', () => go(i)); dotsBox.appendChild(d); });
+  const dots = gsap.utils.toArray('.pc-dot');
+  const offX = () => window.innerWidth < 768 ? 96 : 140;
+  function render(){
+    const ox = offX();
+    cards.forEach((c, k) => { const off = k - cur, a = Math.abs(off);
+      gsap.to(c, { x: off*ox, rotateY: off*-24, scale: a===0?1:Math.max(0.62, 0.84-(a-1)*0.12),
+        autoAlpha: a>2?0:(a===0?1:Math.max(0.32, 0.8-(a-1)*0.3)), duration: 0.6, ease: 'power3.out' });
+      c.style.zIndex = 20 - a;
+    });
+    dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+  }
+  function go(i, wrap){ cur = wrap ? (i+N)%N : Math.max(0, Math.min(N-1, i)); render(); }
+  function reveal(){ if (started) return; started = true;
+    gsap.to('.fees-left .fz-rev', { x: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power2.out', stagger: 0.12 });
+    gsap.set(cards, { transformOrigin: 'bottom center', x: (i)=>(i-(N-1)/2)*26, rotation: (i)=>(i-(N-1)/2)*7, y: 80, autoAlpha: 0, scale: 0.92 });
+    gsap.to(cards, { y: 0, autoAlpha: 1, rotation: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', onComplete: () => { gsap.set(cards, { rotation: 0 }); render(); } });
+  }
+  gsap.set(cards, { autoAlpha: 0 });
+  gsap.set('.fees-left .fz-rev', { x: -34, autoAlpha: 0, filter: 'blur(8px)' });
+  ScrollTrigger.create({ trigger: '.fees', start: 'top 68%', once: true, onEnter: reveal });
+  document.getElementById('pcPrev').onclick = () => go(cur-1);
+  document.getElementById('pcNext').onclick = () => go(cur+1);
+  cards.forEach((c, k) => c.addEventListener('click', e => { if (e.target.closest('.pc-cta')) return; if (k !== cur) go(k); }));
+  let sx = null;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+  window.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; if (dx > 45) go(cur-1); else if (dx < -45) go(cur+1); sx = null; });
+})();
+
+const mm = gsap.matchMedia();
+
+mm.add({
+  isDesktop: '(min-width: 781px)',
+  isMobile: '(max-width: 780px)',
+  reduceMotion: '(prefers-reduced-motion: reduce)'
+}, (ctx) => {
+  const { isDesktop, isMobile, reduceMotion } = ctx.conditions;
+
+  /* ===== REDUCED MOTION: reveal everything, skip motion ===== */
+  if (reduceMotion) {
+    gsap.set('.hero .word, [data-rise], .reveal, .final .char', { opacity: 1, y: 0, clearProps: 'all' });
+    return;
+  }
+
+  /* ===== HERO word reveal ===== */
+  gsap.from('.hero .word', {
+    yPercent: 110, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.15
+  });
+  gsap.from('.hero [data-rise]', {
+    y: 26, autoAlpha: 0, duration: 0.9, ease: 'power2.out', stagger: 0.12, delay: 0.7
+  });
+
+  /* ===== hero tree grows on load ===== */
+  gsap.set('.branch', { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set('.leaf', { scale: 0 });
+  gsap.set('#reader', { autoAlpha: 0 });
+  const treeTl = gsap.timeline({ delay: 0.3, defaults: { ease: 'power2.out' } });
+  treeTl.to('.branch', { strokeDashoffset: 0, duration: 1.3, stagger: 0.1 }, 0)
+        .to('.leaf', { scale: 1, duration: 0.6, ease: 'back.out(1.8)', stagger: { each: 0.012, from: 'center' } }, 0.9)
+        .to('#reader', { autoAlpha: 1, duration: 0.6 }, 1.35);
+  gsap.to('#treeG', { rotation: 1.3, transformOrigin: '172px 314px', duration: 3.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  /* gentle hero parallax + drifting leaf particles */
+  gsap.to('.hero-art', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.utils.toArray('#heroLeaves svg').forEach(el => {
+    gsap.to(el, { y: '+=' + (14 + Math.random()*26), x: '+=' + (Math.random()*30-15), rotation: Math.random()*70-35,
+      duration: 3 + Math.random()*3, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: Math.random()*2 });
+  });
+
+  /* ===== generic rise-in for [data-rise] (non-hero) & .reveal ===== */
+  gsap.utils.toArray('[data-rise]').forEach(el => {
+    if (el.closest('.hero')) return;
+    gsap.from(el, {
+      y: 30, autoAlpha: 0, filter: 'blur(8px)', duration: 0.9, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.from(el, { y: 40, autoAlpha: 0, duration: 0.9, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' } });
+  });
+
+  /* ===== count-up stats + trust line ===== */
+  gsap.utils.toArray('.stat .num').forEach(el => {
+    const end = +el.dataset.count, suffix = el.dataset.suffix || '';
+    const obj = { v: 0 };
+    el.textContent = '0' + suffix;            // reset immediately so the final value never flashes first
+    ScrollTrigger.create({
+      trigger: el, start: 'top 85%', once: true,
+      onEnter: () => gsap.to(obj, { v: end, duration: 1.6, ease: 'power2.out',
+        onUpdate: () => { el.textContent = Math.round(obj.v) + suffix; } })
+    });
+  });
+  gsap.to('#trustLine', { width: 200, duration: 1.1, ease: 'power2.out',
+    scrollTrigger: { trigger: '.trust', start: 'top 75%' } });
+
+  /* ===== ENVIRONMENT staggered fly-up + float ===== */
+  gsap.from('.env-card', {
+    y: 120, autoAlpha: 0, rotateX: -32, scale: 0.92, duration: 1, ease: 'power3.out', stagger: 0.18,
+    scrollTrigger: { trigger: '.env-row', start: 'top 80%' }
+  });
+  gsap.utils.toArray('.env-card-in').forEach((c, i) => {
+    gsap.to(c, { y: '-=10', duration: 2.4 + i * 0.4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1 + i * 0.2 });
+  });
+
+  /* switch the cards into absolute "deck" overlay only when GSAP is driving them */
+  document.querySelector('.programs').classList.add('deck-on');
+
+  /* ===== PROGRAMS entrance (once): left text reveal + stack slides in ===== */
+  const progEnter = gsap.timeline({ scrollTrigger: { trigger: '.programs', start: 'top 62%', once: true }, defaults: { ease: 'power3.out' } });
+  progEnter.from('.prog-left .pe-rev', { y: 24, autoAlpha: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }, 0)
+           .from('.prog-left .pe-line', { yPercent: 110, duration: 0.7, stagger: 0.12 }, 0.05)
+           .from('.stack', { x: 70, autoAlpha: 0, duration: 0.8 }, 0.2);
+
+  /* ===== PROGRAMS stacked-card reveal (peeking deck) ===== */
+  const cards = gsap.utils.toArray('.prog-card');
+  const n = cards.length;
+  cards.forEach((c, i) => gsap.set(c, { zIndex: i + 1 }));
+  gsap.set(cards, { xPercent: 130, autoAlpha: 0, rotation: 4, scale: 1 });
+  gsap.set(cards[0], { xPercent: 0, autoAlpha: 1, rotation: 0 });
+
+  const fanX = isMobile ? 7 : 9, fanY = isMobile ? -5 : -6;
+  const progNow = document.getElementById('progNow');
+  const progGhost = document.getElementById('progGhost');
+  const progItems = gsap.utils.toArray('.prog-list li');
+
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.programs', start: 'top top',
+      end: () => '+=' + window.innerHeight * (n - 1) * 1.15,
+      pin: '.prog-pin', scrub: isMobile ? 0.6 : 1, invalidateOnRefresh: true,
+      onUpdate: s => {
+        const idx = Math.min(n, Math.round(s.progress * (n - 1)) + 1);
+        progNow.textContent = idx;
+        if (progGhost) progGhost.textContent = '0' + idx;
+        progItems.forEach((li, i) => li.classList.toggle('on', i === idx - 1));
+      }
+    }
+  });
+  for (let i = 1; i < n; i++) {
+    tl.to(cards[i], { xPercent: 0, autoAlpha: 1, rotation: 0, duration: 1, ease: 'power2.out' }, i);
+    for (let j = 0; j < i; j++) {
+      const depth = i - j;
+      tl.to(cards[j], {
+        xPercent: fanX * depth, yPercent: fanY * depth,
+        scale: 1 - 0.06 * depth, rotation: 2.2 * depth,
+        autoAlpha: Math.max(0.18, 0.62 - 0.14 * (depth - 1)),
+        duration: 1, ease: 'power2.out'
+      }, i);
+    }
+  }
+
+  /* ===== marquees (seamless loop) ===== */
+  gsap.to('#marquee', { xPercent: -50, repeat: -1, duration: isMobile ? 18 : 26, ease: 'none' });
+
+  gsap.to('#testiTrack', { xPercent: -50, repeat: -1, duration: 50, ease: 'none' });
+
+  /* ===== universities clip-wipe reveal + inner parallax ===== */
+  gsap.utils.toArray('.uni-card').forEach((card, i) => {
+    const cover = card.querySelector('.uni-cover'), img = card.querySelector('.uni-img'), tag = card.querySelector('.tag');
+    const tl2 = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 82%' } });
+    tl2.set(tag, { y: 40, autoAlpha: 0 })
+       .set(img, { scale: 1.22 })
+       .to(cover, { xPercent: 101, duration: 0.9, ease: 'power3.inOut', delay: i * 0.12 })
+       .to(img, { scale: 1, duration: 1.4, ease: 'power2.out' }, '-=0.8')
+       .to(tag, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, '-=0.7');
+    gsap.to(img, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* ===== final CTA char reveal ===== */
+  gsap.from('.final .char', {
+    yPercent: 120, autoAlpha: 0, duration: 0.5, ease: 'power3.out', stagger: 0.02,
+    scrollTrigger: { trigger: '.final', start: 'top 70%' }
+  });
+
+  /* ===== CTA opening book + sprout (once on enter) ===== */
+  gsap.set('#bookL', { scaleX: 0, svgOrigin: '180 115' });
+  gsap.set('#bookR', { scaleX: 0, svgOrigin: '180 115' });
+  gsap.set('.bk-stem', { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set('.bk-leaf', { scale: 0 });
+  const bookTl = gsap.timeline({ scrollTrigger: { trigger: '.final', start: 'top 72%', once: true }, defaults: { ease: 'power2.out' } });
+  bookTl.to('#bookL', { scaleX: 1, duration: 0.7, svgOrigin: '180 115' }, 0)
+        .to('#bookR', { scaleX: 1, duration: 0.7, svgOrigin: '180 115' }, 0)
+        .to('#bkstem1', { strokeDashoffset: 0, duration: 0.6 }, 0.55)
+        .to(['#bkstem2', '#bkstem3'], { strokeDashoffset: 0, duration: 0.4, stagger: 0.1 }, 0.95)
+        .to('.bk-leaf', { scale: 1, duration: 0.45, ease: 'back.out(2.2)', stagger: 0.1 }, 1.15);
+
+  /* ===== magnetic WhatsApp + final button (desktop only) ===== */
+  if (isDesktop) {
+    const magnet = (el, strength) => {
+      el.addEventListener('mousemove', e => {
+        const r = el.getBoundingClientRect();
+        gsap.to(el, { x: (e.clientX - (r.left + r.width/2)) * strength, y: (e.clientY - (r.top + r.height/2)) * strength, duration: 0.4, ease: 'power2.out' });
+      });
+      el.addEventListener('mouseleave', () => gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1,0.4)' }));
+    };
+    magnet(document.getElementById('fab'), 0.4);
+    magnet(document.getElementById('finalBtn'), 0.3);
+  }
+
+  /* fab pulse */
+  gsap.to('.fab .pulse', { scale: 1.8, autoAlpha: 0, repeat: -1, duration: 1.8, ease: 'power1.out' });
+
+  ScrollTrigger.refresh();
+});
+
+window.addEventListener('load', () => ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>
