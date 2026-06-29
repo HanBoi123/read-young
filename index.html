@@ -86,12 +86,12 @@
 
   /* ENVIRONMENT (staggered fly-up) */
   .environment{background:var(--navy);color:#fff;overflow:hidden;padding:110px 0}
-  .env-head{text-align:center;max-width:640px;margin:0 auto;padding:0 20px}
+  .env-head{text-align:center;max-width:none;margin:0 auto;padding:0 20px}
   .env-head .eyebrow{color:var(--amber)}
-  .env-head h2{font-size:clamp(2rem,5vw,3.2rem);margin-top:12px;color:#fff}
+  .env-head h2{font-size:clamp(2rem,5vw,3.2rem);margin-top:12px;color:#fff;text-wrap:balance}
   .env-head .sub{margin-top:12px;color:rgba(255,255,255,.62)}
-  .env-row{display:flex;gap:24px;justify-content:center;align-items:stretch;margin-top:50px;perspective:1200px;flex-wrap:wrap}
-  .env-card{position:relative;flex:1 1 0;min-width:260px;max-width:360px;height:340px;will-change:transform}
+  .env-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px;perspective:1200px}
+  .env-card{position:relative;height:260px;will-change:transform}
   .env-card-in{position:absolute;inset:0;border-radius:20px;overflow:hidden;box-shadow:0 30px 50px -24px rgba(0,0,0,.6);will-change:transform}
   .env-card img{width:100%;height:100%;object-fit:cover}
   .env-card .cap{position:absolute;left:18px;bottom:16px;z-index:2;font-family:'Sora';font-weight:600;font-size:1.05rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
@@ -100,7 +100,7 @@
   /* PROGRAMS (pinned stacked cards, asymmetric) */
   .programs{background:var(--ivory)}
   .prog-pin{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:var(--maxw);margin:0 auto;padding:90px 28px}
-  .programs.deck-on .prog-pin{height:100svh;padding:0 28px}
+  .programs.deck-on .prog-pin{padding:90px 28px}
   .prog-ghost{position:absolute;left:38%;top:50%;transform:translate(-50%,-50%);font-family:'Sora';font-weight:700;font-size:clamp(180px,26vw,300px);color:rgba(31,122,61,.06);z-index:0;line-height:1;pointer-events:none;user-select:none}
   .prog-leaf{position:absolute;border-radius:0 60% 0 60%;opacity:.4;z-index:0}
   .prog-left{position:relative;z-index:2}
@@ -133,8 +133,8 @@
 
   /* RESULTS */
   .results{padding:120px 0 110px;text-align:center}
-  .results h2{font-size:clamp(2rem,5vw,3.3rem);max-width:20ch;margin:14px auto 0}
-  .results .sub{margin-top:16px;color:var(--navy-soft);max-width:46ch;margin-left:auto;margin-right:auto}
+  .results h2{font-size:clamp(2rem,5vw,3.3rem);max-width:none;margin:14px auto 0;text-wrap:balance}
+  .results .sub{margin-top:16px;color:var(--navy-soft);max-width:72ch;margin-left:auto;margin-right:auto}
   .marquee{margin:54px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .marquee-track{display:flex;gap:54px;width:max-content;will-change:transform}
   .marquee-track span{font-family:'Sora';font-weight:700;font-size:clamp(1.6rem,4vw,2.6rem);color:transparent;-webkit-text-stroke:1.4px var(--navy);opacity:.32;white-space:nowrap}
@@ -157,8 +157,8 @@
   .pc-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:46px}
   .pcd{background:#fff;border:1px solid rgba(22,35,58,.1);border-radius:22px;padding:30px;will-change:transform,opacity}
   .pcd .tier{font-family:'Sora';font-weight:600;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--coral)}
-  .pcd .price{font-family:'Sora';font-weight:700;font-size:2.1rem;margin-top:16px;line-height:1}
-  .pcd .price small{font-size:.95rem;font-weight:500;color:var(--navy-soft)}
+  .pcd .price{font-family:'Sora';font-weight:700;font-size:clamp(1.6rem,4.5vw,1.9rem);margin-top:16px;line-height:1.1;white-space:nowrap}
+  .pcd .price small{font-size:.9rem;font-weight:500;color:var(--navy-soft)}
   .pcd .desc{margin-top:10px;font-size:.95rem;color:var(--navy-soft)}
   .pcd .pc-cta{margin-top:18px;display:inline-flex;align-items:center;gap:7px;font-family:'Sora';font-weight:600;font-size:.92rem;color:var(--coral)}
   /* active coverflow mode (added by JS) */
@@ -193,7 +193,7 @@
   .final-art{display:flex;justify-content:center}
   .final-art svg{width:min(420px,100%);height:auto;overflow:visible}
   .final-copy .eyebrow{display:block;margin-bottom:10px}
-  .final h2{font-size:clamp(2.2rem,5vw,3.4rem);max-width:14ch;color:var(--navy);line-height:1.12}
+  .final h2{font-size:clamp(1.7rem,3.5vw,2.6rem);max-width:none;color:var(--navy);line-height:1.12}
   .final .char{display:inline-block;will-change:transform,opacity}
   .final p{margin-top:16px;font-size:1.1rem;color:var(--navy-soft)}
   .final .btn-primary{margin-top:28px}
@@ -206,7 +206,7 @@
 
   /* FOOTER */
   footer{background:var(--navy);color:rgba(255,255,255,.78);padding:70px 0 40px}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
   footer h4{font-family:'Sora';color:#fff;font-size:1rem;margin-bottom:16px;letter-spacing:.5px}
   footer .logo{font-family:'Sora';font-weight:700;font-size:1.5rem;color:#fff}
   footer .logo span{color:var(--coral)}
@@ -228,8 +228,10 @@
     .nav-cta{padding:10px}
     .trust-grid{grid-template-columns:1fr;gap:34px}
     .foot-grid{grid-template-columns:1fr;gap:30px}
-    .env-row{flex-direction:column;align-items:center}
-    .env-card{flex:none;width:100%;max-width:420px;height:260px}
+    .env-row{grid-template-columns:1fr}
+    .env-card{height:220px}
+    .extras-grid{grid-template-columns:repeat(2,1fr)!important}
+    .fees-extra-grid{grid-template-columns:repeat(2,1fr)!important}
     .unis{grid-template-columns:1fr}
     .uni-card{height:280px}
     .hero{min-height:auto;padding:96px 0 48px}
@@ -253,6 +255,50 @@
   @media(prefers-reduced-motion:reduce){
     .blob{display:none}
   }
+
+  /* === Extracurricular grid (Amend 1) === */
+  .extras-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:0}
+  .extra-card{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+  .extra-img{position:absolute;inset:0;will-change:transform}
+  .extra-img img{width:100%;height:115%;object-fit:cover;display:block}
+  .extra-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(0,0,0,.45));z-index:1;pointer-events:none}
+  .extra-cover{position:absolute;inset:0;background:var(--coral);z-index:2;transform:translateX(101%)}
+  .anim-on .extra-cover{transform:translateX(0)}
+  .extra-card .cap{position:absolute;left:13px;bottom:11px;z-index:3;font-family:'Sora',sans-serif;font-weight:600;font-size:.88rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+
+  /* === Results photo cards (Amend 2) === */
+  .testi-photo-card{width:min(300px,82vw);flex-shrink:0;background:#fff;border:1px solid rgba(22,35,58,.1);border-radius:16px;overflow:hidden}
+  .testi-photo-card img{width:100%;height:400px;object-fit:contain;background:#f6f4f0;display:block}
+
+  /* === Programmes coverflow ctrl === */
+  .prog-ctrl-wrap{width:100%}
+
+  /* === Additional fees (Amend 9) === */
+  .add-fees{margin-top:36px}
+  .add-fees-hd{font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);text-align:center;margin-bottom:18px;letter-spacing:.3px}
+  .fees-extra-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .feg-card{background:#fff;border:1px solid rgba(22,35,58,.1);border-radius:16px;padding:18px;text-align:center}
+  .feg-amt{font-family:'Sora',sans-serif;font-size:1.18rem;font-weight:700;color:var(--coral);line-height:1}
+  .feg-name{font-family:'Sora',sans-serif;font-size:.88rem;font-weight:600;color:var(--navy);margin-top:7px}
+  .feg-desc{font-size:.81rem;color:var(--navy-soft);margin-top:4px;line-height:1.4}
+
+  /* === Class breaks (Amend 4) === */
+  .class-breaks{margin-top:16px;background:#fff;border:1px solid rgba(22,35,58,.1);border-radius:18px;padding:22px 26px}
+  .cb-head{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:14px}
+  .cb-hl{background:#E7F3E0;border-radius:12px;padding:13px 16px;margin-bottom:14px}
+  .cb-hl-label{font-family:'Sora',sans-serif;font-size:.95rem;font-weight:700;color:var(--coral)}
+  .cb-hl-sub{font-size:.88rem;color:var(--navy-soft);margin-top:4px}
+  .cb-items{display:flex;flex-direction:column;gap:12px}
+  .cb-item{display:flex;gap:12px;align-items:flex-start}
+  .cb-chk{width:22px;height:22px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+  .cb-chk svg{width:12px;height:12px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .cb-item-txt strong{font-family:'Sora',sans-serif;font-size:.92rem;font-weight:600;color:var(--navy);display:block}
+  .cb-item-txt span{font-size:.85rem;color:var(--navy-soft)}
+
+  /* === Footer map embed (Amend 6) === */
+  .foot-map{width:100%;height:140px;border:0;border-radius:10px;margin-top:14px;display:block;opacity:.88}
+  footer address a{display:inline;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(255,255,255,.36)}
+  footer address a:hover{text-decoration-color:var(--amber);color:var(--amber);transform:none}
 </style>
 </head>
 <body>
@@ -337,6 +383,12 @@
       <div class="env-card"><div class="env-card-in"><img src="images/lounge.jpg" alt="Study lounge"></div><div class="cap">Our Study Lounge</div></div>
       <div class="env-card"><div class="env-card-in"><img src="images/classroom.jpg" alt="Classroom"></div><div class="cap">Small, Focused Classes</div></div>
       <div class="env-card"><div class="env-card-in"><img src="images/library.jpg" alt="Reading corner"></div><div class="cap">A Calm Reading Corner</div></div>
+      <div class="env-card"><div class="env-card-in"><img src="images/amend10.jpg" alt="Resources area"></div><div class="cap">Resources &amp; Library</div></div>
+      <div class="env-card"><div class="env-card-in"><img src="images/amend11.jpg" alt="Students lounge"></div><div class="cap">Students' Lounge</div></div>
+      <div class="env-card"><div class="env-card-in"><img src="images/amend12.jpg" alt="Classroom in session"></div><div class="cap">Focused Learning</div></div>
+      <div class="env-card"><div class="env-card-in"><img src="images/amend13.jpg" alt="Our classrooms"></div><div class="cap">Our Classrooms</div></div>
+      <div class="env-card"><div class="env-card-in"><img src="images/amend14.png" alt="Small group room"></div><div class="cap">Small Group Room</div></div>
+      <div class="env-card"><div class="env-card-in"><img src="images/amend15.jpg" alt="Exterior signboard at night"></div><div class="cap">Find Us Here</div></div>
     </div>
   </div>
 </section>
@@ -358,43 +410,50 @@
       </ul>
       <div class="prog-progress pe-rev"><b id="progNow">1</b> / 3</div>
     </div>
-    <div class="stack" id="stack">
-      <article class="prog-card">
-        <div class="pnum">01 — Primary</div>
-        <h3>Strong Foundations, Gently Built.</h3>
-        <div class="meta">Standard 3–6 · From RM220/mo</div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Core Subjects, Confident Basics</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Patient, Encouraging Tutors</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Minimum 2 Subjects</li>
-        </ul>
-        <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
-          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </article>
-      <article class="prog-card">
-        <div class="pnum">02 — Secondary / SPM</div>
-        <h3>SPM-Ready, Exam-Confident.</h3>
-        <div class="meta">Form 1–5 · From RM260/mo</div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Targeted SPM Preparation</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>1-on-1 From RM70/hour</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Form 4–5 From RM280/mo</li>
-        </ul>
-        <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
-          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </article>
-      <article class="prog-card">
-        <div class="pnum">03 — International</div>
-        <h3>IGCSE &amp; GCSE, World-Class.</h3>
-        <div class="meta">Year 7–11 · RM280 per Subject</div>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No Limit on Subjects — 1 Is Fine</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>SPM, IGCSE &amp; GCSE Syllabus</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>1-on-1 From RM90/hour</li>
-        </ul>
-        <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
-          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </article>
+    <div class="prog-ctrl-wrap">
+      <div class="stack" id="stack">
+        <article class="prog-card">
+          <div class="pnum">01 — Primary</div>
+          <h3>Strong Foundations, Gently Built.</h3>
+          <div class="meta">Standard 3–6 · From RM220/mo</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Core Subjects, Confident Basics</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Patient, Encouraging Tutors</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Minimum 2 Subjects</li>
+          </ul>
+          <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="prog-card">
+          <div class="pnum">02 — Secondary / SPM</div>
+          <h3>SPM-Ready, Exam-Confident.</h3>
+          <div class="meta">Form 1–5 · From RM260/mo</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Targeted SPM Preparation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>1-on-1 From RM70/hour</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Form 4–5 From RM280/mo</li>
+          </ul>
+          <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+        <article class="prog-card">
+          <div class="pnum">03 — International</div>
+          <h3>IGCSE &amp; GCSE, World-Class.</h3>
+          <div class="meta">Year 7–11 · RM280 per Subject</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>No Limit on Subjects — 1 Is Fine</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>SPM, IGCSE &amp; GCSE Syllabus</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>1-on-1 From RM90/hour</li>
+          </ul>
+          <a class="card-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Ask About This
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+      </div>
+      <div class="pc-ctrl" id="progCtrl">
+        <button class="pc-btn" id="progPrev" aria-label="Previous programme">‹</button>
+        <div class="pc-dots" id="progDots"></div>
+        <button class="pc-btn" id="progNext" aria-label="Next programme">›</button>
+      </div>
     </div>
   </div>
 </section>
@@ -402,9 +461,9 @@
 <!-- RESULTS -->
 <section class="results">
   <div class="wrap">
-    <span class="eyebrow" data-rise>Where they go</span>
-    <h2 data-rise>From Our Classroom to Their Campus.</h2>
-    <p class="sub" data-rise>Our students go on to study what they once only dreamed of.</p>
+    <span class="eyebrow" data-rise>Beyond the Classroom</span>
+    <h2 data-rise>We Shape More Than Just Grades.</h2>
+    <p class="sub" data-rise>From badminton courts to field trips — and onward to great universities.</p>
   </div>
   <div class="marquee">
     <div class="marquee-track" id="marquee">
@@ -413,9 +472,15 @@
     </div>
   </div>
   <div class="wrap">
+    <div class="extras-grid">
+      <div class="extra-card"><div class="extra-img"><img src="images/amend1.jpg" alt="Students playing badminton"></div><div class="extra-cover"></div><div class="cap">Badminton Session</div></div>
+      <div class="extra-card"><div class="extra-img"><img src="images/amend2.jpg" alt="Snow World experience"></div><div class="extra-cover"></div><div class="cap">Snow World Experience</div></div>
+      <div class="extra-card"><div class="extra-img"><img src="images/amend3.jpg" alt="Pizza making activity"></div><div class="extra-cover"></div><div class="cap">Pizza Making</div></div>
+      <div class="extra-card"><div class="extra-img"><img src="images/amend4.jpg" alt="Sekinchan field trip"></div><div class="extra-cover"></div><div class="cap">Sekinchan Field Trip</div></div>
+    </div>
     <div class="unis">
-      <div class="uni-card"><div class="uni-img"><img src="images/segi.jpg" alt="Students at SEGi University"></div><div class="uni-cover"></div><div class="tag">SEGi University</div></div>
-      <div class="uni-card"><div class="uni-img"><img src="images/linton.jpg" alt="Students at Linton University College"></div><div class="uni-cover"></div><div class="tag">Linton University College</div></div>
+      <div class="uni-card"><div class="uni-img"><img src="images/space4.jpg" alt="Our students visiting SEGi University"></div><div class="uni-cover"></div><div class="tag">SEGi University</div></div>
+      <div class="uni-card"><div class="uni-img"><img src="images/space6.jpg" alt="Our students at Linton University College"></div><div class="uni-cover"></div><div class="tag">Linton University College</div></div>
     </div>
   </div>
 </section>
@@ -440,6 +505,7 @@
       <article class="pcd"><div class="tier">IGCSE &amp; GCSE</div><div class="price">RM280<small> /subject</small></div><p class="desc">No Subject Limit — Even 1 Subject Is Fine.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
       <article class="pcd"><div class="tier">1-on-1 · Kebangsaan</div><div class="price">RM70<small> /hour</small></div><p class="desc">Fully Personalised Secondary Tuition.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
       <article class="pcd"><div class="tier">1-on-1 · IGCSE / GCSE</div><div class="price">RM90<small> /hour</small></div><p class="desc">Focused International Syllabus Support.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
+      <article class="pcd"><div class="tier">Online Tuition</div><div class="price">Ask Us<small></small></div><p class="desc">Learn from anywhere — flexible scheduling, same quality teaching.</p><a class="pc-cta" href="https://wa.me/60122277038" target="_blank" rel="noopener">Enquire →</a></article>
     </div>
     <div class="pc-ctrl">
       <button class="pc-btn" id="pcPrev" aria-label="Previous tier">‹</button>
@@ -449,21 +515,55 @@
       </div>
     </div>
     <p class="fee-note">Fees are guidelines and vary by level &amp; number of subjects. Message us for an exact quote.</p>
+
+    <!-- Amendment 9: Additional fees -->
+    <div class="add-fees">
+      <div class="add-fees-hd">Additional Fees (One-Time &amp; Optional)</div>
+      <div class="fees-extra-grid">
+        <div class="feg-card"><div class="feg-amt">RM50</div><div class="feg-name">Registration Fee</div><div class="feg-desc">One-time, non-refundable</div></div>
+        <div class="feg-card"><div class="feg-amt">RM200</div><div class="feg-name">Security Deposit</div><div class="feg-desc">Fully refundable upon withdrawal</div></div>
+        <div class="feg-card"><div class="feg-amt">RM180–300</div><div class="feg-name">Materials Fee</div><div class="feg-desc">Per 6 months, per student</div></div>
+        <div class="feg-card"><div class="feg-amt">RM130</div><div class="feg-name">Transportation</div><div class="feg-desc">To/From Sentosa School · optional, per month</div></div>
+      </div>
+    </div>
+
+    <!-- Amendment 4: Class breaks timetable -->
+    <div class="class-breaks">
+      <div class="cb-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;stroke:var(--coral)"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Regular Class Breaks
+      </div>
+      <div class="cb-hl">
+        <div class="cb-hl-label">Every Month: 29th – 31st</div>
+        <div class="cb-hl-sub">No tuition classes on the last 3 days of every month</div>
+      </div>
+      <div class="cb-items">
+        <div class="cb-item">
+          <div class="cb-chk"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="cb-item-txt"><strong>Classes resume on 1st of each month</strong><span>Unless 1st falls on a public holiday</span></div>
+        </div>
+        <div class="cb-item">
+          <div class="cb-chk"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div class="cb-item-txt"><strong>No fees deduction for monthly breaks</strong><span>Monthly fees are calculated excluding these days</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
+<!-- REAL RESULTS (formerly Testimonials) -->
 <section class="testi">
   <div class="wrap" style="text-align:center">
-    <span class="eyebrow" data-rise>Kind words</span>
-    <h2 class="sec-head" style="margin:10px auto 0;font-size:clamp(2rem,5vw,3rem)" data-rise>Parents Talk. We Listen.</h2>
-    <span class="demo-flag">Demo testimonials — to be replaced with real ones</span>
+    <span class="eyebrow" data-rise>Real Results</span>
+    <h2 class="sec-head" style="margin:10px auto 0;font-size:clamp(2rem,5vw,3rem)" data-rise>Numbers Don't Lie.</h2>
+    <p class="sub" style="max-width:46ch;margin:12px auto 0" data-rise>Actual SPM and IGCSE results from our students.</p>
   </div>
   <div class="testi-track" id="testiTrack">
-    <div class="testi-card"><div class="stars">★★★★★</div><p class="quote">"My daughter went from dreading maths to asking for extra practice. The tutors are so patient."</p><div class="who"><div class="av">SL</div><div><b>Mrs. Lim</b><span>Parent, Standard 5</span></div></div></div>
-    <div class="testi-card"><div class="stars">★★★★★</div><p class="quote">"Scored 8A in SPM after two years here. The exam prep was on another level."</p><div class="who"><div class="av">AH</div><div><b>Aiman H.</b><span>SPM graduate</span></div></div></div>
-    <div class="testi-card"><div class="stars">★★★★★</div><p class="quote">"The IGCSE support was exactly what we needed coming from international school. Highly recommend."</p><div class="who"><div class="av">PR</div><div><b>Mr. Rahman</b><span>Parent, Year 10</span></div></div></div>
-    <div class="testi-card"><div class="stars">★★★★★</div><p class="quote">"Small classes meant my son was never left behind. He actually looks forward to going."</p><div class="who"><div class="av">JT</div><div><b>Mrs. Tan</b><span>Parent, Form 2</span></div></div></div>
+    <div class="testi-photo-card"><img src="images/amend5.png" alt="SPM results"></div>
+    <div class="testi-photo-card"><img src="images/amend6.jpg" alt="SPM results"></div>
+    <div class="testi-photo-card"><img src="images/amend7.png" alt="SPM results shared by student"></div>
+    <div class="testi-photo-card"><img src="images/amend8.jpg" alt="IGCSE Cambridge results"></div>
+    <div class="testi-photo-card"><img src="images/amend9.jpg" alt="IGCSE results"></div>
   </div>
 </section>
 
@@ -515,13 +615,16 @@
       </div>
       <div>
         <h4>Visit Us</h4>
-        <address>A-1-9, Jalan Riang Ria 8,<br>Tulin 28, Taman Gembira WP,<br>58200 Kuala Lumpur,<br>Wilayah Persekutuan KL</address>
+        <address><a href="https://maps.google.com/?q=A-1-9+Jalan+Riang+Ria+8+Taman+Gembira+WP+58200+Kuala+Lumpur" target="_blank" rel="noopener">A-1-9, Jalan Riang Ria 8,<br>Tulin 28, Taman Gembira WP,<br>58200 Kuala Lumpur,<br>Wilayah Persekutuan KL</a></address>
+        <iframe class="foot-map" src="https://maps.google.com/maps?q=A-1-9+Jalan+Riang+Ria+8+Taman+Gembira+WP+58200+Kuala+Lumpur&output=embed" loading="lazy" title="Read Young Tuition Centre location"></iframe>
       </div>
       <div>
         <h4>Connect</h4>
         <a href="https://wa.me/60122277038" target="_blank" rel="noopener">WhatsApp · +60 12-227 7038</a>
         <a href="https://www.instagram.com/readyoungwithyou/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.facebook.com/readyoungcenter/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@jesstifenzan" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@jess.tan02" target="_blank" rel="noopener">TikTok</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -707,6 +810,58 @@ if (!reduce) (function pricingCarousel(){
   window.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; if (dx > 45) go(cur-1); else if (dx < -45) go(cur+1); sx = null; });
 })();
 
+/* ===== programmes coverflow carousel ===== */
+if (!reduce) (function progCarousel(){
+  document.querySelector('.programs').classList.add('deck-on');
+  const progCards = gsap.utils.toArray('.prog-card'); const PN = progCards.length; if (!PN) return;
+  let progCur = 0, progStarted = false;
+  const progCtrl = document.getElementById('progCtrl');
+  const progDotsBox = document.getElementById('progDots');
+  progCards.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'pc-dot' + (i === 0 ? ' on' : '');
+    d.addEventListener('click', () => progGo(i));
+    progDotsBox.appendChild(d);
+  });
+  progCtrl.style.display = 'flex';
+  const progDotEls = gsap.utils.toArray('.pc-dot', progCtrl);
+  const progNow = document.getElementById('progNow');
+  const progGhost = document.getElementById('progGhost');
+  const progListItems = gsap.utils.toArray('.prog-list li');
+  const progOffX = () => window.innerWidth < 768 ? 96 : 140;
+  function progRender(){
+    const ox = progOffX();
+    progCards.forEach((c, k) => {
+      const off = k - progCur, a = Math.abs(off);
+      gsap.to(c, { x: off*ox, rotateY: off*-24, scale: a===0?1:Math.max(0.62, 0.84-(a-1)*0.12),
+        autoAlpha: a>2?0:(a===0?1:Math.max(0.32, 0.8-(a-1)*0.3)), duration: 0.6, ease: 'power3.out' });
+      c.style.zIndex = 20 - a;
+    });
+    if (progNow) progNow.textContent = progCur + 1;
+    if (progGhost) progGhost.textContent = '0' + (progCur + 1);
+    progListItems.forEach((li, i) => li.classList.toggle('on', i === progCur));
+    progDotEls.forEach((d, i) => d.classList.toggle('on', i === progCur));
+  }
+  function progGo(i){ progCur = Math.max(0, Math.min(PN-1, i)); progRender(); }
+  function progReveal(){
+    if (progStarted) return; progStarted = true;
+    gsap.to('.prog-left .pe-rev', { y: 0, autoAlpha: 1, filter: 'blur(0)', duration: 0.6, ease: 'power2.out', stagger: 0.1 });
+    gsap.to('.prog-left .pe-line', { yPercent: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' });
+    gsap.set(progCards, { transformOrigin: 'bottom center', x: (i)=>(i-(PN-1)/2)*26, rotation: (i)=>(i-(PN-1)/2)*7, y: 80, autoAlpha: 0, scale: 0.92 });
+    gsap.to(progCards, { y: 0, autoAlpha: 1, rotation: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out', onComplete: () => { gsap.set(progCards, { rotation: 0 }); progRender(); } });
+  }
+  gsap.set(progCards, { autoAlpha: 0 });
+  gsap.set('.prog-left .pe-rev', { y: 24, autoAlpha: 0 });
+  gsap.set('.prog-left .pe-line', { yPercent: 110 });
+  ScrollTrigger.create({ trigger: '.programs', start: 'top 62%', once: true, onEnter: progReveal });
+  document.getElementById('progPrev').onclick = () => progGo(progCur - 1);
+  document.getElementById('progNext').onclick = () => progGo(progCur + 1);
+  progCards.forEach((c, k) => c.addEventListener('click', e => { if (e.target.closest('.card-cta')) return; if (k !== progCur) progGo(k); }));
+  let progSx = null;
+  document.getElementById('stack').addEventListener('pointerdown', e => { progSx = e.clientX; });
+  window.addEventListener('pointerup', e => { if (progSx === null) return; const dx = e.clientX - progSx; if (dx > 45) progGo(progCur-1); else if (dx < -45) progGo(progCur+1); progSx = null; });
+})();
+
 const mm = gsap.matchMedia();
 
 mm.add({
@@ -782,57 +937,22 @@ mm.add({
     gsap.to(c, { y: '-=10', duration: 2.4 + i * 0.4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1 + i * 0.2 });
   });
 
-  /* switch the cards into absolute "deck" overlay only when GSAP is driving them */
-  document.querySelector('.programs').classList.add('deck-on');
-
-  /* ===== PROGRAMS entrance (once): left text reveal + stack slides in ===== */
-  const progEnter = gsap.timeline({ scrollTrigger: { trigger: '.programs', start: 'top 62%', once: true }, defaults: { ease: 'power3.out' } });
-  progEnter.from('.prog-left .pe-rev', { y: 24, autoAlpha: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }, 0)
-           .from('.prog-left .pe-line', { yPercent: 110, duration: 0.7, stagger: 0.12 }, 0.05)
-           .from('.stack', { x: 70, autoAlpha: 0, duration: 0.8 }, 0.2);
-
-  /* ===== PROGRAMS stacked-card reveal (peeking deck) ===== */
-  const cards = gsap.utils.toArray('.prog-card');
-  const n = cards.length;
-  cards.forEach((c, i) => gsap.set(c, { zIndex: i + 1 }));
-  gsap.set(cards, { xPercent: 130, autoAlpha: 0, rotation: 4, scale: 1 });
-  gsap.set(cards[0], { xPercent: 0, autoAlpha: 1, rotation: 0 });
-
-  const fanX = isMobile ? 7 : 9, fanY = isMobile ? -5 : -6;
-  const progNow = document.getElementById('progNow');
-  const progGhost = document.getElementById('progGhost');
-  const progItems = gsap.utils.toArray('.prog-list li');
-
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.programs', start: 'top top',
-      end: () => '+=' + window.innerHeight * (n - 1) * 1.15,
-      pin: '.prog-pin', scrub: isMobile ? 0.6 : 1, invalidateOnRefresh: true,
-      onUpdate: s => {
-        const idx = Math.min(n, Math.round(s.progress * (n - 1)) + 1);
-        progNow.textContent = idx;
-        if (progGhost) progGhost.textContent = '0' + idx;
-        progItems.forEach((li, i) => li.classList.toggle('on', i === idx - 1));
-      }
-    }
-  });
-  for (let i = 1; i < n; i++) {
-    tl.to(cards[i], { xPercent: 0, autoAlpha: 1, rotation: 0, duration: 1, ease: 'power2.out' }, i);
-    for (let j = 0; j < i; j++) {
-      const depth = i - j;
-      tl.to(cards[j], {
-        xPercent: fanX * depth, yPercent: fanY * depth,
-        scale: 1 - 0.06 * depth, rotation: 2.2 * depth,
-        autoAlpha: Math.max(0.18, 0.62 - 0.14 * (depth - 1)),
-        duration: 1, ease: 'power2.out'
-      }, i);
-    }
-  }
-
   /* ===== marquees (seamless loop) ===== */
   gsap.to('#marquee', { xPercent: -50, repeat: -1, duration: isMobile ? 18 : 26, ease: 'none' });
 
   gsap.to('#testiTrack', { xPercent: -50, repeat: -1, duration: 50, ease: 'none' });
+
+  /* ===== extracurricular grid clip-wipe reveal + inner parallax ===== */
+  gsap.utils.toArray('.extra-card').forEach((card, i) => {
+    const cover = card.querySelector('.extra-cover'), img = card.querySelector('.extra-img'), cap = card.querySelector('.cap');
+    const tlE = gsap.timeline({ scrollTrigger: { trigger: '.extras-grid', start: 'top 84%' } });
+    tlE.set(cap, { y: 28, autoAlpha: 0 })
+       .set(img, { scale: 1.18 })
+       .to(cover, { xPercent: 101, duration: 0.75, ease: 'power3.inOut', delay: i * 0.1 })
+       .to(img, { scale: 1, duration: 1.2, ease: 'power2.out' }, '-=0.7')
+       .to(cap, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, '-=0.6');
+    gsap.to(img, { yPercent: -7, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
 
   /* ===== universities clip-wipe reveal + inner parallax ===== */
   gsap.utils.toArray('.uni-card').forEach((card, i) => {
